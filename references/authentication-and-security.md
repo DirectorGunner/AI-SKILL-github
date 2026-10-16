@@ -11,12 +11,13 @@ scanning (CodeQL), or secret scanning on a repository.
 Create tokens under **Settings > Developer settings > Personal access tokens**. Two kinds:
 
 - **Fine-grained personal access tokens** (recommended) — per-resource fine-grained permissions,
-  access limited to specific repositories, a required expiration, optional org approval.
+  access limited to specific repositories, configurable expiration and possible org approval.
+  Organization policy can require a maximum lifetime; do not assume expiration is universally mandatory.
 - **Personal access tokens (classic)** — broad **scopes** such as `repo`, `workflow`, `read:org`,
   `gist`.
 
-Use a token as the password for HTTPS Git or as a `Bearer` token for the API (see `rest-api.md`).
-Treat tokens like passwords; unused classic tokens are removed after a year.
+Use a token as the password for HTTPS Git or as a `Bearer` token for the API (see [rest-api](rest-api.md)).
+Treat tokens like passwords; GitHub automatically removes personal access tokens unused for a year.
 
 ## SSH keys
 
@@ -48,19 +49,17 @@ updates:
 ## Code scanning and secret scanning
 
 - **Code scanning** (powered by **CodeQL**) finds vulnerabilities and coding errors; it commonly runs
-  as a GitHub Actions workflow (see `actions-workflow-syntax.md`) and needs `security-events: write`.
+  as a GitHub Actions workflow (see [actions-workflow-syntax](actions-workflow-syntax.md)) and needs `security-events: write`.
 - **Secret scanning** detects hardcoded credentials; **secret scanning push protection** blocks pushes
   that contain a detected secret.
 - **Security advisories** let maintainers privately fix a vulnerability, then publish it.
 
-## Edge cases / anti-patterns
+## Operational cautions
 
 - **Don't** reach for a classic token's broad `repo` scope when a fine-grained token scoped to one
   repo will do.
 - **Don't** add your **private** key to GitHub — only the `.pub` half.
 - **Don't** disable secret scanning push protection to "just push" a key — rotate the secret instead.
-
-## Do / Don't
 
 - **Do** prefer fine-grained tokens with an expiration and minimal repositories.
 - **Do** enable Dependabot alerts + secret scanning push protection on important repos.
@@ -68,4 +67,4 @@ updates:
 
 ## Related
 
-`rest-api.md` · `apps-and-webhooks.md` · `repositories.md` · `actions-runners-and-features.md`
+[rest-api](rest-api.md) · [apps-and-webhooks](apps-and-webhooks.md) · [repositories](repositories.md) · [actions-runners-and-features](actions-runners-and-features.md)

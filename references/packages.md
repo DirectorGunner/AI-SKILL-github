@@ -27,11 +27,12 @@ A package's default visibility on first publish is **private**.
 
 ## Authentication and permissions
 
-You need an access token to publish, install, or delete packages. In GitHub Actions, use
+Publishing and privileged package access require authentication; public ghcr.io images can be
+pulled anonymously. Other registry access rules differ. In GitHub Actions, use
 `GITHUB_TOKEN` (with `packages: write`) to publish packages for the workflow's repository; otherwise
-use a PAT with the `read:packages`, `write:packages`, or `delete:packages` scope. A package's
+use a PAT (classic) with the `read:packages`, `write:packages`, or `delete:packages` scope. A package's
 permissions are inherited from the connected repository or set per user/organization; visibility is
-public or private.
+public, private or (where supported for enterprise organizations) internal.
 
 ```yaml
 permissions:
@@ -39,19 +40,17 @@ permissions:
 # then docker login ghcr.io with GITHUB_TOKEN and push
 ```
 
-## Edge cases / anti-patterns
+## Operational cautions
 
 - **Don't** assume a pushed package is public — first publish defaults to **private**.
 - **Don't** use a fine-grained PAT where the registry requires a classic token (`docker login`/some
   registries expect a classic PAT).
 - **Don't** grant `write:packages` broadly — scope it to what the job needs.
 
-## Do / Don't
-
 - **Do** prefer `GITHUB_TOKEN` with `packages: write` for in-workflow publishing.
-- **Do** connect a package to its repository so permissions/visibility track the repo.
+- **Do** connect a package to its repository and check inherited access separately from visibility.
 - **Don't** bake a package token into an image layer or commit it.
 
 ## Related
 
-`actions-runners-and-features.md` · `authentication-and-security.md` · `rest-api.md` · `repositories.md`
+[actions-runners-and-features](actions-runners-and-features.md) · [authentication-and-security](authentication-and-security.md) · [rest-api](rest-api.md) · [repositories](repositories.md)

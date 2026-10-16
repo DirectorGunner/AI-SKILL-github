@@ -4,242 +4,87 @@
     {
       "topic": "Repositories and Branch Protection",
       "file": "references/repositories.md",
-      "summary": "Creating/cloning repositories with gh, visibility and collaborators, and guarding branches with protection rules and rulesets.",
-      "keywords": [
-        "gh repo",
-        "branch protection",
-        "rulesets",
-        "required reviews",
-        "status checks",
-        "linear history",
-        "default branch",
-        "clone"
-      ]
-    },
+      "summary": "Open when creating or cloning GitHub repositories or configuring visibility, branch protection, and rulesets.",
+      "keywords": ["gh repo", "branch protection", "rulesets", "required reviews", "status checks", "linear history", "default branch", "clone"]},
     {
       "topic": "Pull Requests",
       "file": "references/pull-requests.md",
-      "summary": "Opening, reviewing, and merging pull requests; merge vs squash vs rebase; CODEOWNERS, draft PRs, and closing-keyword issue links.",
-      "keywords": [
-        "gh pr",
-        "merge commit",
-        "squash and merge",
-        "rebase and merge",
-        "CODEOWNERS",
-        "draft",
-        "review",
-        "auto-merge"
-      ]
-    },
+      "summary": "Open when opening, reviewing, or merging pull requests, selecting merge methods, or configuring CODEOWNERS and required reviews.",
+      "keywords": ["gh pr", "merge commit", "squash and merge", "rebase and merge", "CODEOWNERS", "draft", "review", "auto-merge"]},
     {
       "topic": "Issues and Projects",
       "file": "references/issues-and-projects.md",
-      "summary": "Issues with labels/milestones and templates/forms, issue-to-PR linking, and planning with Projects v2 (fields, views, automations).",
-      "keywords": [
-        "issues",
-        "labels",
-        "milestones",
-        "ISSUE_TEMPLATE",
-        "issue forms",
-        "projects",
-        "closing keywords",
-        "fields"
-      ]
-    },
+      "summary": "Open when managing issues, labels, milestones, templates, forms, or Projects fields and views.",
+      "keywords": ["issues", "labels", "milestones", "ISSUE_TEMPLATE", "issue forms", "projects", "closing keywords", "fields"]},
     {
       "topic": "Actions: Workflow Syntax",
       "file": "references/actions-workflow-syntax.md",
-      "summary": "The .github/workflows YAML schema: top-level keys, triggers, jobs, steps, permissions, and matrix.",
-      "keywords": [
-        "workflows",
-        "on",
-        "jobs",
-        "runs-on",
-        "uses",
-        "with",
-        "permissions",
-        "matrix"
-      ]
-    },
+      "summary": "Open when writing workflow YAML triggers, jobs, steps, runner selections, matrices, or permission declarations.",
+      "keywords": ["workflows", "on", "jobs", "runs-on", "uses", "with", "permissions", "matrix"]},
     {
       "topic": "Actions: Events and Contexts",
       "file": "references/actions-events-and-contexts.md",
-      "summary": "Trigger events and activity types, the available contexts, and ${{ }} expressions for reading run data.",
-      "keywords": [
-        "events",
-        "pull_request",
-        "workflow_dispatch",
-        "schedule",
-        "contexts",
-        "github context",
-        "expressions",
-        "needs"
-      ]
-    },
+      "summary": "Open when choosing workflow events or activity types and using contexts and expressions.",
+      "keywords": ["events", "pull_request", "workflow_dispatch", "schedule", "contexts", "github context", "expressions", "needs"]},
     {
       "topic": "Actions: Runners and Features",
       "file": "references/actions-runners-and-features.md",
-      "summary": "Runners, the GITHUB_TOKEN and permissions, dependency caching, artifacts, and reusable workflows.",
-      "keywords": [
-        "runs-on",
-        "GITHUB_TOKEN",
-        "permissions",
-        "actions/cache",
-        "restore-keys",
-        "artifacts",
-        "reusable workflows",
-        "secrets inherit"
-      ]
-    },
+      "summary": "Open when choosing runners or using GITHUB_TOKEN permissions, caches, artifacts, and reusable workflows.",
+      "keywords": ["runs-on", "GITHUB_TOKEN", "permissions", "actions/cache", "restore-keys", "artifacts", "reusable workflows", "secrets inherit"]},
     {
       "topic": "GitHub CLI (gh)",
       "file": "references/gh-cli.md",
-      "summary": "The gh CLI: authentication, the core command groups, and gh api for raw REST/GraphQL calls.",
-      "keywords": [
-        "gh",
-        "gh auth",
-        "gh pr",
-        "gh run",
-        "gh api",
-        "GH_TOKEN",
-        "paginate",
-        "jq"
-      ]
-    },
+      "summary": "Open when authenticating the gh CLI, selecting its command groups, or calling REST and GraphQL with gh api.",
+      "keywords": ["gh", "gh auth", "gh pr", "gh run", "gh api", "GH_TOKEN", "paginate", "jq"]},
     {
       "topic": "REST API",
       "file": "references/rest-api.md",
-      "summary": "Calling the GitHub REST API: base URL, bearer auth, API version and media type, Link-header pagination, and rate limits.",
-      "keywords": [
-        "rest",
-        "api.github.com",
-        "X-GitHub-Api-Version",
-        "per_page",
-        "Link header",
-        "rate limit",
-        "x-ratelimit-remaining",
-        "bearer"
-      ]
-    },
+      "summary": "Open when using REST authentication, API version headers, pagination, and rate limits.",
+      "keywords": ["rest", "api.github.com", "X-GitHub-Api-Version", "per_page", "Link header", "rate limit", "x-ratelimit-remaining", "bearer"]},
     {
       "topic": "GraphQL API",
       "file": "references/graphql-api.md",
-      "summary": "Calling the GitHub GraphQL API: the single endpoint, query vs mutation, and cursor pagination over connections.",
-      "keywords": [
-        "graphql",
-        "query",
-        "mutation",
-        "pageInfo",
-        "endCursor",
-        "hasNextPage",
-        "first",
-        "after"
-      ]
-    },
+      "summary": "Open when writing GraphQL queries or mutations, traversing cursor-paginated connections, or choosing REST versus GraphQL.",
+      "keywords": ["graphql", "query", "mutation", "pageInfo", "endCursor", "hasNextPage", "first", "after"]},
     {
       "topic": "Apps and Webhooks",
       "file": "references/apps-and-webhooks.md",
-      "summary": "GitHub Apps vs OAuth apps and app authentication (JWT, installation/user tokens); webhooks delivery and signature validation.",
-      "keywords": [
-        "GitHub Apps",
-        "OAuth apps",
-        "installation access token",
-        "JWT",
-        "webhooks",
-        "X-Hub-Signature-256",
-        "X-GitHub-Event",
-        "payload URL"
-      ]
-    },
+      "summary": "Open when choosing GitHub Apps versus OAuth apps, authenticating apps, or validating webhook deliveries.",
+      "keywords": ["GitHub Apps", "OAuth apps", "installation access token", "JWT", "webhooks", "X-Hub-Signature-256", "X-GitHub-Event", "payload URL"]},
     {
       "topic": "Authentication and Security",
       "file": "references/authentication-and-security.md",
-      "summary": "Personal access tokens (fine-grained vs classic), SSH keys, and code-security features: Dependabot, code scanning (CodeQL), and secret scanning.",
-      "keywords": [
-        "personal access token",
-        "fine-grained",
-        "ssh-keygen",
-        "ed25519",
-        "Dependabot",
-        "CodeQL",
-        "secret scanning",
-        "push protection"
-      ]
-    },
+      "summary": "Open when configuring personal access tokens or SSH keys, Dependabot, code scanning, or secret scanning.",
+      "keywords": ["personal access token", "fine-grained", "ssh-keygen", "ed25519", "Dependabot", "CodeQL", "secret scanning", "push protection"]},
     {
       "topic": "GitHub Pages",
       "file": "references/pages.md",
-      "summary": "Publishing a static site: site URLs, Deploy-from-a-branch vs GitHub Actions sources, custom domains, and HTTPS.",
-      "keywords": [
-        "pages",
-        "github.io",
-        "deploy from a branch",
-        "docs folder",
-        "github actions",
-        "custom domain",
-        "https",
-        "jekyll"
-      ]
-    },
+      "summary": "Open when configuring GitHub Pages publishing sources, site URLs, custom domains, or HTTPS.",
+      "keywords": ["pages", "github.io", "deploy from a branch", "docs folder", "github actions", "custom domain", "https", "jekyll"]},
     {
       "topic": "GitHub Packages",
       "file": "references/packages.md",
-      "summary": "Publishing and consuming packages, including container images via the ghcr.io Container registry; authentication and visibility.",
-      "keywords": [
-        "packages",
-        "ghcr.io",
-        "container registry",
-        "docker login",
-        "npm",
-        "GITHUB_TOKEN",
-        "visibility",
-        "write:packages"
-      ]
-    },
+      "summary": "Open when publishing or consuming packages and ghcr.io container images or configuring package authentication and visibility.",
+      "keywords": ["packages", "ghcr.io", "container registry", "docker login", "npm", "GITHUB_TOKEN", "visibility", "write:packages"]},
     {
       "topic": "Codespaces",
       "file": "references/codespaces.md",
-      "summary": "Cloud development environments configured by devcontainer.json (image, features, customizations, ports, lifecycle) and sped up by prebuilds.",
-      "keywords": [
-        "codespaces",
-        "devcontainer.json",
-        "features",
-        "customizations",
-        "forwardPorts",
-        "postCreateCommand",
-        "prebuilds",
-        "dev container"
-      ]
-    },
+      "summary": "Open when configuring Codespaces through devcontainer.json or using prebuilds.",
+      "keywords": ["codespaces", "devcontainer.json", "features", "customizations", "forwardPorts", "postCreateCommand", "prebuilds", "dev container"]},
     {
       "topic": "Organizations and Administration",
       "file": "references/organizations-and-admin.md",
-      "summary": "Organization roles, repository roles (Read/Triage/Write/Maintain/Admin), teams, outside collaborators, and the audit log.",
-      "keywords": [
-        "organization",
-        "owners",
-        "members",
-        "repository roles",
-        "teams",
-        "outside collaborator",
-        "audit log",
-        "security managers"
-      ]
-    },
+      "summary": "Open when assigning organization or repository roles, managing teams and collaborators, or reading audit logs.",
+      "keywords": ["organization", "owners", "members", "repository roles", "teams", "outside collaborator", "audit log", "security managers"]},
     {
       "topic": "Commit Email Privacy",
       "file": "references/commit-email-privacy.md",
-      "summary": "Keep your real email out of pushed commits with a GitHub noreply address: the email-privacy settings, the GH007 push block, and checking/setting git user.email.",
-      "keywords": [
-        "noreply",
-        "user.email",
-        "GH007",
-        "email privacy",
-        "keep my email private",
-        "block command line pushes",
-        "commit author",
-        "users.noreply.github.com"
-      ]
-    }
+      "summary": "Open when protecting commit-email privacy, selecting a GitHub noreply address, or diagnosing GH007 push blocks.",
+      "keywords": ["noreply", "user.email", "GH007", "email privacy", "keep my email private", "block command line pushes", "commit author", "users.noreply.github.com"]},
+    {
+      "topic": "Reference Language Selection",
+      "file": "references/languages.md",
+      "summary": "Open when you need a language version of this skill's references other than English.",
+      "keywords": ["reference language", "translated references", "language selection"]}
   ]
 }

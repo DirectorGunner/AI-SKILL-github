@@ -32,9 +32,9 @@ Standardize new issues with files under `.github/ISSUE_TEMPLATE`:
 
 ## Linking issues to pull requests
 
-A pull request that includes a closing keyword and an issue number automatically closes that issue on
-merge: `close`, `closes`, `closed`, `fix`, `fixes`, `fixed`, `resolve`, `resolves`, `resolved` — for
-example `Fixes #123`. (See `pull-requests.md`.)
+A pull request targeting the default branch can close a linked issue when merged. Put a closing
+keyword and issue reference in the PR description or a commit message: `close`, `closes`, `closed`, `fix`, `fixes`, `fixed`, `resolve`, `resolves`, `resolved` — for
+example `Fixes #123`. (See [pull-requests](pull-requests.md).)
 
 ## Projects (Projects v2)
 
@@ -51,7 +51,7 @@ requests at the user or organization level (it can span repositories).
 # add an issue to a project, then set its Status via a built-in workflow
 ```
 
-## Edge cases / anti-patterns
+## Operational cautions
 
 - **Don't** expect `Fixes #<n>` in an issue comment to close anything — closing keywords work from a
   PR (body or its commits).
@@ -59,15 +59,13 @@ requests at the user or organization level (it can span repositories).
   their own fields on top.
 - **Don't** hand-edit a Project's items expecting issues to change unless the field is synced.
 
-## Do / Don't
-
 - **Do** use issue **forms** (YAML) when you need structured, validated reports.
 - **Do** track cross-repo work in an org-level Project.
 - **Don't** invent field types — Projects support exactly text, number, date, single select, iteration.
 
 ## Related
 
-`pull-requests.md` · `repositories.md` · `gh-cli.md` · `rest-api.md`
+[pull-requests](pull-requests.md) · [repositories](repositories.md) · [gh-cli](gh-cli.md) · [rest-api](rest-api.md)
 
 ## See also
 

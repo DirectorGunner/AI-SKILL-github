@@ -32,8 +32,8 @@ A GitHub App authenticates three ways:
 
 ## Webhooks
 
-When a subscribed event fires, GitHub sends an HTTP **POST** (content type `application/json`) to the
-configured **payload URL**. Configure webhooks on a repository, organization, or GitHub App. Each
+When a subscribed event fires, GitHub sends an HTTP **POST** to the payload URL. Repository/org
+webhooks can deliver JSON directly or a form-encoded `payload` field, according to configuration. Configure webhooks on a repository, organization, or GitHub App. Each
 delivery carries headers:
 
 - `X-GitHub-Event` — the event name (e.g. `push`, `pull_request`, `issues`).
@@ -48,19 +48,29 @@ Set a webhook **secret**. GitHub signs the raw request body and sends
 body and comparing with a **constant-time** comparison (e.g. `secure_compare`) — never a plain `==`,
 which is vulnerable to timing attacks. Keep the `sha256=` prefix when comparing.
 
-```
-expected = "sha256=" + hmac_sha256(secret, raw_body).hexdigest()
-# constant_time_equals(expected, request.headers["X-Hub-Signature-256"])
+A Python verifier receives the configured secret and unmodified request body as bytes:
+
+```python
+import hashlib
+import hmac
+import re
+
+def valid_signature(secret: bytes, raw_body: bytes, signature: str | None) -> bool:
+    if not isinstance(signature, str) or not re.fullmatch(r"sha256=[0-9a-f]{64}", signature):
+        return False
+    expected = "sha256=" + hmac.new(secret, raw_body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected, signature)
 ```
 
-## Edge cases / anti-patterns
+Only process a delivery after this check passes. For form encoding, verify the raw body before
+extracting and parsing its `payload` field. Missing, malformed or mismatched signatures must fail.
+
+## Operational cautions
 
 - **Don't** verify a webhook with `==` — use a constant-time comparison.
 - **Don't** validate against a re-serialized body — sign the **raw** bytes GitHub sent.
 - **Don't** reach for an OAuth app when a GitHub App's fine-grained, per-repo, short-lived tokens fit
   better.
-
-## Do / Don't
 
 - **Do** prefer GitHub Apps (fine-grained permissions, short-lived installation tokens).
 - **Do** branch webhook handling on `X-GitHub-Event` and dedupe on `X-GitHub-Delivery`.
@@ -68,4 +78,4 @@ expected = "sha256=" + hmac_sha256(secret, raw_body).hexdigest()
 
 ## Related
 
-`rest-api.md` · `graphql-api.md` · `authentication-and-security.md` · `actions-events-and-contexts.md`
+[rest-api](rest-api.md) · [graphql-api](graphql-api.md) · [authentication-and-security](authentication-and-security.md) · [actions-events-and-contexts](actions-events-and-contexts.md)

@@ -33,7 +33,7 @@ merging cannot proceed through conflicts or "unsafe" rebases.
 
 ## Reviews, CODEOWNERS, drafts
 
-When the base branch requires reviews (see `repositories.md`), a PR needs the configured number of
+When the base branch requires reviews (see [repositories](repositories.md)), a PR needs the configured number of
 approvals before merging; **Require review from Code Owners** pulls reviewers from a `CODEOWNERS`
 file (paths → owners). **Draft** pull requests cannot be merged — mark ready with `gh pr ready`.
 Auto-merge merges automatically once all required reviews and status checks pass.
@@ -46,18 +46,17 @@ Auto-merge merges automatically once all required reviews and status checks pass
 
 ## Linking issues
 
-A PR that contains a closing keyword followed by an issue number auto-closes that issue when merged:
+A PR targeting the default branch can close an issue on merge when its description or a commit
+message contains a closing keyword and issue reference:
 `close`, `closes`, `closed`, `fix`, `fixes`, `fixed`, `resolve`, `resolves`, `resolved` — e.g.
 `Fixes #123`. Reference any issue/PR inline with `#<number>`.
 
-## Edge cases / anti-patterns
+## Operational cautions
 
 - **Don't** expect a **Draft** PR to merge — it's blocked until marked ready.
 - **Don't** mix up squash vs rebase: squash = one commit, rebase = many commits replayed.
 - **Don't** assume `Fixes #123` works from any text — it must be in the PR description or a commit on
   the PR, and the PR must merge into the default branch.
-
-## Do / Don't
 
 - **Do** put `Fixes #<n>` in the PR body to close the tracking issue on merge.
 - **Do** use `CODEOWNERS` to route required reviews automatically.
@@ -65,4 +64,4 @@ A PR that contains a closing keyword followed by an issue number auto-closes tha
 
 ## Related
 
-`repositories.md` · `issues-and-projects.md` · `gh-cli.md` · `actions-events-and-contexts.md`
+[repositories](repositories.md) · [issues-and-projects](issues-and-projects.md) · [gh-cli](gh-cli.md) · [actions-events-and-contexts](actions-events-and-contexts.md)

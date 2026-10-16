@@ -1,97 +1,82 @@
 # Commit Email Privacy
 
-Keeping your real email out of the commits you push to GitHub by using a **noreply** address, plus the
-account settings that enforce it. Covers how GitHub attributes commits, the noreply format, the privacy
-settings and the `GH007` push block, and checking/setting `git config user.email`.
+Open when choosing a GitHub noreply identity, checking author and committer addresses, or repairing
+commits after a GH007 rejection or an email-privacy mistake.
 
-**When this applies:** before pushing your first commits (especially to a public repo), on a new machine
-or a fresh clone, when a push is rejected with `GH007`, or when your commits are not linked to your
-account.
+## Identity is stored in commits
 
-## How GitHub uses your commit email
+Git records separate author and committer identities when it creates a commit. `user.email` is a
+default; environment variables, explicit options or preserved authorship can override it. Push
+authentication is separate. Changing configuration does not change any existing commit, even one
+that has never been pushed.
 
-Git stamps every commit with an author and committer **email** (`user.email`); GitHub attributes the
-commit to whichever account has that email added and verified. There is no separate "push email" — the
-address baked into each commit is what GitHub reads (your HTTPS or SSH push credential is unrelated). So
-keeping your real address private means making sure `user.email` is your **noreply** address before you
-commit.
+GitHub associates commits with account email addresses. Choose the exact noreply address shown in
+**Settings > Emails** before creating commits you intend to publish.
 
-## Your noreply address
+## Noreply address and account settings
 
-Under **Settings > Emails**, GitHub gives every account a no-reply address of the form
-`ID+username@users.noreply.github.com` (for example `12345678+octocat@users.noreply.github.com`). Older
-accounts may also accept the legacy `username@users.noreply.github.com`, but the `ID+` form is
-recommended. Commits you make in the GitHub web UI use this address automatically once email privacy is
-on.
+GitHub commonly provides `ID+username@users.noreply.github.com`; some older accounts use the legacy
+`username@users.noreply.github.com` form. Copy the address from your settings rather than guessing it.
+With email privacy enabled, GitHub uses the noreply address for web-based Git operations.
 
-## Turn on email privacy
+- **Keep my email addresses private** controls account display and web-based commit identity.
+- **Block command line pushes that expose my email** checks the author email of the most recent
+  commit being pushed. If it is a private email on your account, GitHub blocks the push with GH007.
+  This is not an audit of every author or committer address throughout history.
 
-Two settings under **Settings > Emails**:
+A placeholder such as `you@example.com` may not trigger that account-specific check, yet still give
+the wrong identity. Inspect the commits you intend to publish, not only the account settings.
 
-- **Keep my email addresses private** — GitHub uses your noreply address for web-based Git operations and
-  hides your real address.
-- **Block command line pushes that expose my email** — GitHub rejects a `git push` whose commits contain
-  your real, verified, private address, returning error **GH007** ("Your push would publish a private
-  email address"). It guards against an accidental misconfiguration.
+## Configure the intended identity
 
-The block keys off your **real** private address — a placeholder like `you@example.com` is not your
-private email, so it would still push (just unattributed). Setting `user.email` correctly is what protects
-you; the block is a backstop.
+These commands are templates: replace the address with your account's exact noreply address.
+Global settings affect repositories without local overrides; omit `--global` for repository scope.
 
-## Set git to use the noreply address
-
-Point git at the noreply address globally (covers every repo that does not override it):
-
-```
+```text
 git config --global user.email "ID+username@users.noreply.github.com"
-git config --global user.name  "username"
+git config --global user.name "username"
 ```
 
-Or per repository (run inside the repo, without `--global`) when you want a different identity there. For
-config scopes and precedence, see the `git` skill.
+## Inspect recorded identity
 
-## Check what you are committing as
-
-```
-git config user.email                          # effective value for the current repo
-git config --show-origin --get-all user.email  # every value and the file that sets it
-git log -1 --format='%ae'                       # author email of the last commit
-git log --format='%ae' | sort -u               # every author email in history
+```text
+git config user.email
+git config --show-origin --get-all user.email
+git log -1 --format='%ae %ce'
 ```
 
-With the `gh` CLI you can confirm your account addresses and derive the noreply:
+`%ae` is the author email; `%ce` is the committer email. To inspect all recorded addresses in a
+POSIX shell, use `git log --format='%ae %ce' | sort -u`. PowerShell uses `Sort-Object -Unique`.
+Inspect the relevant outgoing revision range as well as the tip when reviewing publication privacy.
 
-```
-gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"'   # your noreply address
+The following `gh` examples use POSIX-shell quoting. The first computes the common ID-based form;
+confirm it against Settings > Emails. Listing account emails needs appropriate token permissions.
+
+```sh
+gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"'
 gh api user/emails --jq '.[] | "\(.email) primary=\(.primary) visibility=\(.visibility)"'
 ```
 
-## Fix commits that already used the wrong email
+## Repair existing commits
 
-- **Not yet pushed / new repo:** just set `user.email` and commit — nothing is baked in yet.
-- **Only the last commit:** after fixing the config, `git commit --amend --reset-author`.
-- **Many commits:** rewrite history with an interactive rebase or `git filter-repo`, then force-push and
-  coordinate with anyone who has the branch. (Rewrite and force-push mechanics: the `git` skill.)
+- **Before the first commit:** configure the correct identity, then commit.
+- **Existing unpushed commits:** their identities are already recorded. Correct configuration first,
+  then deliberately rewrite the affected commits; merely making another commit will not repair them.
+- **Only the last commit:** if it should be attributed to the current configured identity,
+  `git commit --amend --reset-author --no-edit` recreates it with that author and committer.
+  Check the index first: amend also incorporates staged changes and changes the commit ID.
+- **Multiple commits:** choose a bounded rewrite, for example an interactive rebase or git-filter-repo,
+  preserve other contributors' authorship, and verify both email fields afterward.
+- **Already published commits:** coordinate with collaborators before an authorized rewrite and
+  remote update. A local rewrite cannot retract copies already held elsewhere.
 
-## Edge cases / anti-patterns
+## Operational cautions
 
-- **Don't** assume "Block command line pushes that expose my email" catches every wrong address — it only
-  blocks your real verified private email, not a placeholder like `you@example.com`.
-- **Don't** rely on the GitHub setting alone; set `user.email` to the noreply address — the block is a
-  backstop, not the primary control.
-- **Don't** expect old commits to change when you fix the config — existing commits keep their baked-in
-  email until you rewrite history.
-- **Don't** put your real private address in `user.email` after enabling privacy — use the noreply.
-
-## Do / Don't
-
-- **Do** set `user.email` to your noreply address **before** the first commit on a new machine or clone.
-- **Do** verify after committing with `git log -1 --format='%ae'`, and confirm the commit is attributed to
-  you on GitHub.
-- **Do** enable both "Keep my email addresses private" and "Block command line pushes that expose my
-  email".
-- **Don't** force-push rewritten history to a shared branch without coordinating.
+- Set the desired identity before committing; inspect `%ae` and `%ce` after creating or rewriting commits.
+- Do not treat GH007 as a comprehensive privacy guarantee or assume a push credential sets authorship.
+- Enable the account privacy controls where desired, while still checking recorded commit identities.
+- Preserve recoverability and coordinate before changing shared history.
 
 ## Related
 
-`authentication-and-security.md` · `gh-cli.md` · `repositories.md`
+[Authentication](authentication-and-security.md) · [GitHub CLI](gh-cli.md) · [Repositories](repositories.md)

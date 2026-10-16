@@ -36,21 +36,22 @@ building page URLs yourself — parameters differ per endpoint.
 
 ## Rate limits
 
-- Unauthenticated: **60 requests/hour** (per IP). Authenticated (PAT/OAuth/App): **5,000/hour**.
-- The Actions `GITHUB_TOKEN`: **1,000 requests/hour per repository**.
+- Common primary limits: unauthenticated requests **60/hour per IP**; user authentication
+  **5,000/hour**. App installation limits can scale; qualifying enterprise contexts can get higher limits.
+- Actions `GITHUB_TOKEN`: normally **1,000/hour per repository**, or **15,000/hour** for requests to
+  GitHub Enterprise Cloud resources. Use the response headers for the applicable budget.
 - Response headers: `x-ratelimit-limit`, `x-ratelimit-remaining`, `x-ratelimit-used`,
   `x-ratelimit-reset` (UTC epoch seconds), `x-ratelimit-resource`.
 - `GET /rate_limit` reports your status without spending the primary limit.
-- Over the limit → `403` or `429` with `x-ratelimit-remaining: 0`; wait until `x-ratelimit-reset`. For
-  **secondary** limits, honor the `retry-after` header (wait at least one minute).
+- A rate-limit response can be `403` or `429`. Honor `retry-after` when present. If primary
+  remaining is zero, wait until `x-ratelimit-reset`; otherwise, for a secondary limit without retry
+  guidance, wait at least one minute and use bounded exponential backoff if failures continue.
 
-## Edge cases / anti-patterns
+## Operational cautions
 
 - **Don't** omit the `User-Agent` header — GitHub rejects the request with `403`.
 - **Don't** construct pagination URLs by hand — follow the `Link` header's `rel="next"`.
 - **Don't** hammer through a `429`/secondary limit — respect `retry-after`.
-
-## Do / Don't
 
 - **Do** pin `X-GitHub-Api-Version` and request `application/vnd.github+json`.
 - **Do** set `per_page=100` to reduce round-trips on large lists.
@@ -58,4 +59,4 @@ building page URLs yourself — parameters differ per endpoint.
 
 ## Related
 
-`gh-cli.md` · `graphql-api.md` · `apps-and-webhooks.md` · `authentication-and-security.md`
+[gh-cli](gh-cli.md) · [graphql-api](graphql-api.md) · [apps-and-webhooks](apps-and-webhooks.md) · [authentication-and-security](authentication-and-security.md)

@@ -10,8 +10,8 @@ gating steps with `if:`, or wiring outputs between jobs.
 
 - `push`, `pull_request` (default activity types `opened`, `synchronize`, `reopened`; also `closed`,
   `ready_for_review`; does not run when the PR has a merge conflict).
-- `pull_request_target` — runs in the base (default-branch) context with a write token; **security
-  caution** when handling untrusted fork code.
+- `pull_request_target` — uses the base repository's default-branch context. Token permissions
+  and event policies control access; privileged runs must not execute untrusted fork code.
 - `workflow_dispatch` (manual, with `inputs`), `workflow_call` (reusable), `workflow_run`
   (`completed`, `requested`, `in_progress`).
 - `schedule` (POSIX `cron`, 5-minute minimum; runs on the latest commit of the default branch).
@@ -21,6 +21,8 @@ gating steps with `if:`, or wiring outputs between jobs.
 
 Many events (`delete`, `fork`, `issues`, `label`, …) only trigger when the workflow file exists on the
 **default branch**.
+
+This trigger fragment belongs at workflow root:
 
 ```yaml
 on:
@@ -47,11 +49,13 @@ Read run data through contexts: `github`, `env`, `vars`, `job`, `jobs`, `steps`,
 
 Wrap expressions in `${{ }}`; access members by property (`github.sha`) or index (`github['sha']`).
 
+This condition is a step/job field, not a complete workflow:
+
 ```yaml
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
 ```
 
-## Edge cases / anti-patterns
+## Operational cautions
 
 - **Don't** run untrusted fork code under `pull_request_target` with a write token — it's a common
   security pitfall.
@@ -60,12 +64,10 @@ Wrap expressions in `${{ }}`; access members by property (`github.sha`) or index
 - **Don't** read `github.event` fields without checking `github.event_name` — payloads differ per
   event.
 
-## Do / Don't
-
 - **Do** scope triggers with `types`/`paths` to avoid wasteful runs.
 - **Do** pass data between jobs via `outputs` + `needs.<job>.outputs`.
 - **Don't** print `secrets.*` to logs.
 
 ## Related
 
-`actions-workflow-syntax.md` · `actions-runners-and-features.md` · `pull-requests.md` · `gh-cli.md`
+[actions-workflow-syntax](actions-workflow-syntax.md) · [actions-runners-and-features](actions-runners-and-features.md) · [pull-requests](pull-requests.md) · [gh-cli](gh-cli.md)

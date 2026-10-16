@@ -42,20 +42,21 @@ gh release create v1.2.0 --notes "..." ./dist/*.zip
 (follow pagination), `--jq` (filter with a jq expression).
 
 ```
-gh api repos/{owner}/{repo}/issues --paginate --jq '.[].number'
-gh api -X POST repos/{owner}/{repo}/issues -f title=Bug -f body=Details
+gh api 'repos/{owner}/{repo}/issues' --paginate --jq '.[].number'
+gh api -X POST 'repos/{owner}/{repo}/issues' -f title=Bug -f body=Details
 gh api graphql -f query='query { viewer { login } }'
 ```
 
-See `rest-api.md` and `graphql-api.md` for the underlying APIs.
+`-f` or `-F` selects POST by default; use `--method GET` when sending query parameters to a GET
+endpoint. GraphQL `--paginate` needs a `$endCursor` variable and `pageInfo` fields in the query.
+Examples below the authentication section use POSIX-shell quoting; quote brace-containing endpoint
+arguments when the calling shell interprets braces. See [rest-api](rest-api.md) and [graphql-api](graphql-api.md).
 
-## Edge cases / anti-patterns
+## Operational cautions
 
 - **Don't** hardcode tokens — let `gh` use `GH_TOKEN`/`GITHUB_TOKEN` from the environment.
 - **Don't** use `-f` for non-string values that must be typed (numbers/booleans/arrays) — use `-F`.
 - **Don't** forget `--paginate` when a list endpoint spans multiple pages.
-
-## Do / Don't
 
 - **Do** prefer `gh` over hand-rolled `curl` for authenticated GitHub calls.
 - **Do** script reviews/merges with `gh pr review`/`gh pr merge`.
@@ -64,4 +65,4 @@ See `rest-api.md` and `graphql-api.md` for the underlying APIs.
 
 ## Related
 
-`repositories.md` · `pull-requests.md` · `rest-api.md` · `actions-runners-and-features.md`
+[repositories](repositories.md) · [pull-requests](pull-requests.md) · [rest-api](rest-api.md) · [actions-runners-and-features](actions-runners-and-features.md)

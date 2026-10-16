@@ -1,103 +1,37 @@
 ---
 name: github
-description: >-
-  Use when working with GitHub (the platform on top of git) - creating or managing repositories,
-  branches, and branch protection / rulesets; opening, reviewing, or merging pull requests (merge vs
-  squash vs rebase, CODEOWNERS, required reviews); issues, labels, milestones, issue templates/forms,
-  and Projects; authoring or debugging GitHub Actions workflows (.github/workflows/*.yml - on, jobs,
-  runs-on, uses, with, permissions, matrix, contexts, GITHUB_TOKEN, caching, artifacts, reusable
-  workflows); and the gh CLI (gh pr/issue/run/workflow/release/api); plus keeping your commit email private (GitHub
-  noreply addresses, the block-pushes-that-expose-my-email setting / GH007). Also fires when editing files
-  under .github/ (workflows, CODEOWNERS, ISSUE_TEMPLATE), reading a workflow error, or choosing the
-  right GitHub command/field - even when the user never says "GitHub" by name. Gives faithful,
-  task-routed guidance with worked examples; defers core git mechanics to the git skill.
-covers:
-  - gh pr
-  - runs-on
-  - permissions
-  - github-token
-  - gh repo
-  - branch protection
-  - rulesets
-  - required reviews
-  - status checks
-  - linear history
-  - default branch
-  - clone
-  - noreply
-  - user.email
-  - email privacy
+description: "Use for GitHub repositories, branches and protection rules; pull requests, reviews, merge policies and CODEOWNERS; issues, labels, milestones, templates and Projects; GitHub Actions workflows, events, jobs, runners, actions, permissions, tokens, matrices, contexts, caching, artifacts and reusable workflows; gh CLI issue, PR, workflow, run, release and API commands; and commit-email privacy or GH007. Also use for .github files and workflow errors without an explicit GitHub mention. Route core Git mechanics to the git skill."
+metadata:
+  last-updated: "2026-10-09"
 ---
 
-# GitHub
+# Context Router
 
-Task-organized, faithful guidance for working with GitHub: repositories and branch protection, pull
-requests, issues and Projects, GitHub Actions, and the gh CLI (with more areas added in later
-batches). Content is original; identifiers (commands, flags, workflow YAML keys, API fields) are
-preserved exactly. Core git mechanics live in the separate `git` skill.
+| Topic | Open when | Read |
+| --- | --- | --- |
+| Repositories and Branch Protection | Open when creating or cloning GitHub repositories or configuring visibility, branch protection, and rulesets. | [Repositories and Branch Protection](references/repositories.md) |
+| Pull Requests | Open when opening, reviewing, or merging pull requests, selecting merge methods, or configuring CODEOWNERS and required reviews. | [Pull Requests](references/pull-requests.md) |
+| Issues and Projects | Open when managing issues, labels, milestones, templates, forms, or Projects fields and views. | [Issues and Projects](references/issues-and-projects.md) |
+| Actions: Workflow Syntax | Open when writing workflow YAML triggers, jobs, steps, runner selections, matrices, or permission declarations. | [Actions: Workflow Syntax](references/actions-workflow-syntax.md) |
+| Actions: Events and Contexts | Open when choosing workflow events or activity types and using contexts and expressions. | [Actions: Events and Contexts](references/actions-events-and-contexts.md) |
+| Actions: Runners and Features | Open when choosing runners or using GITHUB_TOKEN permissions, caches, artifacts, and reusable workflows. | [Actions: Runners and Features](references/actions-runners-and-features.md) |
+| GitHub CLI (gh) | Open when authenticating the gh CLI, selecting its command groups, or calling REST and GraphQL with gh api. | [GitHub CLI (gh)](references/gh-cli.md) |
+| REST API | Open when using REST authentication, API version headers, pagination, and rate limits. | [REST API](references/rest-api.md) |
+| GraphQL API | Open when writing GraphQL queries or mutations, traversing cursor-paginated connections, or choosing REST versus GraphQL. | [GraphQL API](references/graphql-api.md) |
+| Apps and Webhooks | Open when choosing GitHub Apps versus OAuth apps, authenticating apps, or validating webhook deliveries. | [Apps and Webhooks](references/apps-and-webhooks.md) |
+| Authentication and Security | Open when configuring personal access tokens or SSH keys, Dependabot, code scanning, or secret scanning. | [Authentication and Security](references/authentication-and-security.md) |
+| GitHub Pages | Open when configuring GitHub Pages publishing sources, site URLs, custom domains, or HTTPS. | [GitHub Pages](references/pages.md) |
+| GitHub Packages | Open when publishing or consuming packages and ghcr.io container images or configuring package authentication and visibility. | [GitHub Packages](references/packages.md) |
+| Codespaces | Open when configuring Codespaces through devcontainer.json or using prebuilds. | [Codespaces](references/codespaces.md) |
+| Organizations and Administration | Open when assigning organization or repository roles, managing teams and collaborators, or reading audit logs. | [Organizations and Administration](references/organizations-and-admin.md) |
+| Commit Email Privacy | Open when protecting commit-email privacy, selecting a GitHub noreply address, or diagnosing GH007 push blocks. | [Commit Email Privacy](references/commit-email-privacy.md) |
 
-## When to use this skill
+Open the [reference index](references/INDEX.md) or [topic catalog](references/topics.json) to select a subject. The [package overview](README.md) records scope and licensing.
 
-Reach for this skill whenever a task touches GitHub-the-platform: repos/branch protection, pull
-requests, issues/Projects, GitHub Actions workflow authoring, or the `gh` CLI — including when the
-user opens a file under `.github/` (a workflow, `CODEOWNERS`, an issue template) or pastes a GitHub
-Actions error, without naming "GitHub".
+# Language Translations
 
-## How to use it (runtime workflow)
+[Reference Language Selection](references/languages.md)
 
-1. Read this file, then consult the **task router** below (or `references/topics.json`).
-2. Open only the one or two reference files relevant to the task — do not read everything.
-3. Answer strictly from the reference; preserve command/flag/YAML-key/API-field names exactly.
-4. If something is not covered, say so and mark it `TODO` — never invent a flag, field, or key.
-5. For core git operations (commit/branch/push/rebase mechanics), use the `git` skill instead.
+# Context For Open Source
 
-## Task router
-
-| If the task is about… | Read |
-| --- | --- |
-| creating/cloning repos, visibility, branch protection rules, rulesets | `references/repositories.md` |
-| opening/reviewing/merging PRs, merge vs squash vs rebase, CODEOWNERS, draft PRs | `references/pull-requests.md` |
-| issues, labels, milestones, issue templates/forms, Projects (v2) | `references/issues-and-projects.md` |
-| workflow file structure (`on`, `jobs`, `runs-on`, `steps`, `uses`, `with`, `permissions`, `matrix`) | `references/actions-workflow-syntax.md` |
-| triggers/events, contexts (`github`, `runner`, `needs`, `matrix`), `${{ }}` expressions | `references/actions-events-and-contexts.md` |
-| runners, `GITHUB_TOKEN`/permissions, caching, artifacts, reusable workflows | `references/actions-runners-and-features.md` |
-| the `gh` CLI (auth, repo, pr, issue, run, workflow, release, `gh api`) | `references/gh-cli.md` |
-| REST API: base URL, auth, `X-GitHub-Api-Version`, pagination, rate limits | `references/rest-api.md` |
-| GraphQL API: endpoint, query/mutation, cursor pagination | `references/graphql-api.md` |
-| GitHub Apps vs OAuth apps, app auth (JWT/installation tokens), webhooks + signature validation | `references/apps-and-webhooks.md` |
-| tokens (PAT fine-grained/classic), SSH keys, Dependabot, code scanning (CodeQL), secret scanning | `references/authentication-and-security.md` |
-| keeping your commit email private (noreply addresses, the `GH007` blocked push, `git config user.email`) | `references/commit-email-privacy.md` |
-| GitHub Pages: site URLs, branch vs Actions publishing, custom domains/HTTPS | `references/pages.md` |
-| GitHub Packages, the `ghcr.io` Container registry, package auth/visibility | `references/packages.md` |
-| Codespaces and `devcontainer.json` configuration, prebuilds | `references/codespaces.md` |
-| organization roles, repository roles (Read/Triage/Write/Maintain/Admin), teams, audit log | `references/organizations-and-admin.md` |
-
-## Gotchas
-
-Recurring failure modes and what to do instead live in the sibling [GOTCHA.md](GOTCHA.md).
-
-## Verification notes
-
-Validate the package structure (the validator ships with the skill-drafting skill; paths use the `DEVROOT` env var — adjust to your layout):
-
-```powershell
-python "$env:DEVROOT\SKILLS\skills\skill-drafting\scripts\validate_skill_package.py" "$env:DEVROOT\SKILLS\skills\github"
-```
-
-Built and checked with the three-layer method (Spec → Verifier → Environment). Ground-truth checks
-live in `AI/work/verify_github.py`: every reference is listed in `references/INDEX.md`, has exactly
-one `references/topics.json` entry, resolves its cross-links, and contains a summary, a "When this
-applies" line, an example, and a do/don't or anti-patterns section. The verifier also greps a
-preserve-glossary of load-bearing identifiers (commands, flags, workflow keys, API fields) against the
-shipped references and enforces that no source branding/attribution leaks into the original content.
-
-## Reference map
-
-Start at `references/INDEX.md`. Metadata: `references/topics.json` (topic → file + keywords). Coverage
-is comprehensive across 16 references: repos, pull requests, issues/Projects, GitHub Actions, the gh
-CLI, REST and GraphQL APIs, Apps & webhooks, authentication & security, commit email privacy, Pages,
-Packages, Codespaces, and organizations & administration.
-
-## Official documentation
-
-Includes original content written for this skill. The official documentation is at https://docs.github.com/en — consult it to verify anything uncertain, conflicting, or version-specific.
+Skill reference documentation is interpreted content for use in open source projects. Check against [official documentation sources](https://docs.github.com/en) when dealing with defects or issues that may come up from interpreting this skill's references.

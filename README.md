@@ -1,50 +1,53 @@
-# GitHub Platform Skill
+# GitHub
 
-> _Faithful, task-routed guidance for working with GitHub the platform: repositories and branch protection, pull requests, issues and Projects, GitHub Actions, the `gh` CLI, and the REST/GraphQL APIs._
-
-Part of **[Agent Kaizen](https://github.com/DirectorGunner/agent-kaizen)** — Agent Kaizen is designed to support reliable AI agent workflows, context engineering, and AI systems engineering in VS Code, Codex, and Claude Code. Build reusable agent skills, reduce unnecessary context loading, add validation loops, and apply Spec → Verifier → Environment scaffolding to new and existing projects.
-
-This repository is the `github` skill: a reusable, trigger-rich task handbook that an AI coding agent (OpenAI Codex, Claude Code) loads on demand when a task matches its triggers.
-
-## What this skill covers
-
-It covers GitHub the platform layer on top of git: creating and managing repositories, branch protection and rulesets, required reviews, status checks, and the default branch; opening, reviewing, and merging pull requests (merge vs squash vs rebase, CODEOWNERS, draft PRs); issues, labels, milestones, issue templates/forms, and Projects (v2). It also covers authoring and debugging GitHub Actions workflows under `.github/workflows/*.yml` — `on`, `jobs`, `runs-on`, `uses`, `with`, `permissions`, `matrix`, contexts, `GITHUB_TOKEN`, caching, artifacts, and reusable workflows — plus the `gh` CLI (`gh pr/issue/run/workflow/release/api`), the REST and GraphQL APIs, GitHub Apps and webhooks, authentication and security (PATs, SSH keys, Dependabot, CodeQL, secret scanning), Pages, Packages (`ghcr.io`), Codespaces, and organization/repository roles. It also fires when you edit files under `.github/` or paste a workflow error, even without naming "GitHub" — and defers core git mechanics to the `git` skill.
-
-## What's inside
-
-- `SKILL.md` — frontmatter (`name` + trigger-rich `description`) and a lean body.
-- `references/` — right-sized topic files the agent loads only when relevant (plus `INDEX.md` and `topics.json`).
-- `GOTCHA.md` — known pitfalls and edge cases.
-
-## Use it
-
-This skill is one git repo inside the Agent Kaizen **skills store**. The store nests two folders on purpose: the outer **`SKILLS\`** is a VS Code project for building and maintaining skills (its own workspace + tooling), and the inner lowercase **`skills\`** holds every skill as its own repo. That split lets a project pull skills two ways — the **whole `skills\` folder at once** (loads everything — **not recommended**) or **one skill at a time** (recommended: load only what a task needs and stay under Claude Code's skill-listing budget).
-
-Paths below use **`%DEVROOT%`** — the `DEVROOT` environment variable pointing at the folder that contains `SKILLS\`. Set it once by running **`SetDevRoot.cmd`** in the SKILLS repo root (no admin); a new shell then resolves `%DEVROOT%` automatically.
-
-Link **just this skill** (recommended) — a Windows directory junction, no admin:
-
-```cmd
-mklink /J .agents\skills\github  "%DEVROOT%\SKILLS\skills\github"
-mklink /J .claude\skills\github  "%DEVROOT%\SKILLS\skills\github"
+```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 400
+---
+flowchart LR
+    brand["KAIZEN<br/>SKILL LIBRARY"]:::brand
+    skill("GitHub"):::skill
+    first(["Collaboration"]):::topic
+    second(["Actions + CLI"]):::topic
+    third(["APIs + Security"]):::accent
+    brand --- skill
+    skill --- first
+    skill --- second
+    skill --- third
+    classDef brand fill:#0f172a,color:#67e8f9,stroke:#22d3ee,stroke-width:2px,font-family:monospace
+    classDef skill fill:#172554,color:#eff6ff,stroke:#60a5fa,stroke-width:2px,font-size:20px
+    classDef topic fill:#0c4a6e,color:#bae6fd,stroke:#38bdf8,stroke-width:1px
+    classDef accent fill:#1e293b,color:#fcd34d,stroke:#f59e0b,stroke-width:1px
+    linkStyle default stroke:#38bdf8,stroke-width:1px
 ```
 
-Or link the **whole store** at once (loads every skill — not recommended outside a skills-dev project):
+GitHub platform references for repository collaboration, workflow automation and API integration. The package brings pull requests, issues, Actions, authentication and the GitHub CLI into task-specific routes that an agent can consult while working on a repository.
 
-```cmd
-mklink /J .agents\skills  "%DEVROOT%\SKILLS\skills"
-mklink /J .claude\skills  "%DEVROOT%\SKILLS\skills"
-```
+Use for GitHub repositories, branches and protection rules; pull requests, reviews, merge policies and CODEOWNERS; issues, labels, milestones, templates and Projects; GitHub Actions workflows, events, jobs, runners, actions, permissions, tokens, matrices, contexts, caching, artifacts and reusable workflows; gh CLI issue, PR, workflow, run, release and API commands; and commit-email privacy or GH007. Also use for .github files and workflow errors without an explicit GitHub mention. Route core Git mechanics to the git skill.
 
-Remove a link (the store copy is untouched):
+## What this skill helps with
 
-```cmd
-rmdir .agents\skills\github
-rmdir .claude\skills\github
-```
+| Task | Useful reference material |
+| --- | --- |
+| [Review and merge changes](references/pull-requests.md) | Navigate pull requests, reviews, merge policies and repository controls. |
+| [Build Actions workflows](references/actions-workflow-syntax.md) | Check jobs, steps, permissions and workflow syntax, with linked event and runner references. |
+| [Use the GitHub CLI](references/gh-cli.md) | Find command guidance for issues, pull requests, workflows and repository operations. |
+| [Integrate with GitHub](references/apps-and-webhooks.md) | Connect applications and webhook delivery with the relevant authentication and API material. |
 
-The agent (OpenAI Codex, Claude Code) then auto-loads this skill whenever a task matches its triggers. Built and validated with **[skill-drafting](https://github.com/DirectorGunner/AI-skill-drafting)** to the Agent Kaizen gold standard.
+## The work behind the references
 
-## License
+Platform documentation is interpreted into focused references that separate workflow syntax, event contexts, runner behavior and API access. Routes retain permission and version conditions so examples can be read with their prerequisites.
 
-Licensed under **AGPL-3.0**, matching the [Agent Kaizen](https://github.com/DirectorGunner/agent-kaizen) project.
+## Start here
+
+Start with [SKILL.md](SKILL.md) and follow its context routes.
+
+Use this package for GitHub platform behavior. Consult the Git skill for local staging, history rewriting and other core Git operations. Check the repository permissions and workflow context before adapting an automation example.
+
+## Sources and license
+
+Skill reference documentation is interpreted content for use in open source projects. Check against [official documentation sources](https://docs.github.com/en) when dealing with defects or issues that may come up from interpreting this skill's references.
+
+Licensed under **AGPL-3.0**; see [LICENSE](LICENSE). Part of the [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library.

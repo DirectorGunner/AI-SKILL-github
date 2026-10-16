@@ -44,13 +44,13 @@ Only a **single** branch protection rule applies to a given branch at a time.
 ## Repository rulesets
 
 Rulesets are the newer, more flexible mechanism. Unlike a single protection rule, multiple rulesets
-can layer on the same branch, and each ruleset has a status: **active**, **evaluate** (dry-run, logs
-without enforcing), or **disabled**. Rulesets target branches or tags by pattern and can enforce the
+can layer on the same branch. Enforcement is **active** or **disabled**; eligible plans and
+ruleset types also offer **evaluate** to record violations without enforcement. Rulesets target branches or tags by pattern and can enforce the
 same kinds of requirements (PRs, status checks, signed commits, linear history) plus bypass lists.
 
 Prefer rulesets for new setups; protection rules remain for existing repos.
 
-## Edge cases / anti-patterns
+## Operational cautions
 
 - **Don't** assume two branch protection rules combine — only one applies; use a ruleset if you need
   layering.
@@ -58,12 +58,10 @@ Prefer rulesets for new setups; protection rules remain for existing repos.
   first.
 - **Don't** leave **Allow force pushes**/**Allow deletions** on for a protected default branch.
 
-## Do / Don't
-
 - **Do** protect the default branch with required PRs + status checks before inviting collaborators.
-- **Do** use a ruleset in **evaluate** mode to preview impact before enforcing.
+- **Do** preview ruleset impact with **evaluate** where your plan and ruleset support it.
 - **Don't** rely on client-side hooks for policy — enforce on the server via protection/rulesets.
 
 ## Related
 
-`pull-requests.md` · `actions-workflow-syntax.md` · `gh-cli.md` · `authentication-and-security.md`
+[pull-requests](pull-requests.md) · [actions-workflow-syntax](actions-workflow-syntax.md) · [gh-cli](gh-cli.md) · [authentication-and-security](authentication-and-security.md)

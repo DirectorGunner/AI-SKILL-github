@@ -46,13 +46,11 @@ repositories without being an organization member.
 The organization **audit log** records activity (membership, access, and configuration changes) for
 review and compliance.
 
-## Edge cases / anti-patterns
+## Operational cautions
 
 - **Don't** give **Admin** when **Maintain** suffices — Admin includes destructive actions.
 - **Don't** manage access person-by-person when a **team** grant scales better.
 - **Don't** rely on a single organization owner — keep a backup owner.
-
-## Do / Don't
 
 - **Do** grant the least repository role that fits (Read/Triage/Write/Maintain before Admin).
 - **Do** use **outside collaborators** for temporary, repo-scoped access.
@@ -60,4 +58,4 @@ review and compliance.
 
 ## Related
 
-`repositories.md` · `authentication-and-security.md` · `pull-requests.md` · `apps-and-webhooks.md`
+[repositories](repositories.md) · [authentication-and-security](authentication-and-security.md) · [pull-requests](pull-requests.md) · [apps-and-webhooks](apps-and-webhooks.md)
