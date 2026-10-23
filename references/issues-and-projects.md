@@ -21,9 +21,9 @@ gh issue create --title "Flaky test" --label bug --milestone v2 --assignee @me
 
 Standardize new issues with files under `.github/ISSUE_TEMPLATE`:
 
-- **Issue templates** — Markdown files with default body/labels/assignees.
-- **Issue forms** — a YAML schema that renders structured input fields.
-- `config.yml` — controls the template chooser (e.g., `blank_issues_enabled`, contact links).
+- **Issue templates**: Markdown files with default body/labels/assignees.
+- **Issue forms**: a YAML schema that renders structured input fields.
+- `config.yml`: controls the template chooser (e.g., `blank_issues_enabled`, contact links).
 
 ```
 .github/ISSUE_TEMPLATE/bug_report.yml

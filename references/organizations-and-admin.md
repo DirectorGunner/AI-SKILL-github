@@ -8,13 +8,13 @@ collaborators, or reviewing org activity.
 
 ## Organization roles
 
-- **Organization owners** — complete administrative access (keep at least two).
-- **Organization members** — the default, non-admin role; can create repositories and projects by
+- **Organization owners**: complete administrative access (keep at least two).
+- **Organization members**: the default, non-admin role; can create repositories and projects by
   default.
-- **Billing managers** — manage billing settings only.
-- **Security managers** — an org-level role (assignable to a member or team) that can view security
+- **Billing managers**: manage billing settings only.
+- **Security managers**: an org-level role (assignable to a member or team) that can view security
   alerts and manage security settings, with read access to all repositories.
-- **Moderators** — members who can additionally block/unblock non-member contributors, set
+- **Moderators**: members who can additionally block/unblock non-member contributors, set
   interaction limits, and hide comments.
 
 ## Repository roles

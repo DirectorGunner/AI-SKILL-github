@@ -1,8 +1,9 @@
 ---
 name: github
 description: "Use for GitHub repositories, branches and protection rules; pull requests, reviews, merge policies and CODEOWNERS; issues, labels, milestones, templates and Projects; GitHub Actions workflows, events, jobs, runners, actions, permissions, tokens, matrices, contexts, caching, artifacts and reusable workflows; gh CLI issue, PR, workflow, run, release and API commands; and commit-email privacy or GH007. Also use for .github files and workflow errors without an explicit GitHub mention. Route core Git mechanics to the git skill."
+license: Apache-2.0
 metadata:
-  last-updated: "2026-10-09"
+  last-updated: "2026-10-22"
 ---
 
 # Context Router
@@ -26,7 +27,7 @@ metadata:
 | Organizations and Administration | Open when assigning organization or repository roles, managing teams and collaborators, or reading audit logs. | [Organizations and Administration](references/organizations-and-admin.md) |
 | Commit Email Privacy | Open when protecting commit-email privacy, selecting a GitHub noreply address, or diagnosing GH007 push blocks. | [Commit Email Privacy](references/commit-email-privacy.md) |
 
-Open the [reference index](references/INDEX.md) or [topic catalog](references/topics.json) to select a subject. The [package overview](README.md) records scope and licensing.
+Open the [reference index](references/INDEX.md) or [topic catalog](references/topics.json) to select a subject.
 
 # Language Translations
 

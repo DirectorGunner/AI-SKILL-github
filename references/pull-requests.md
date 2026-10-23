@@ -8,7 +8,7 @@ required reviews/checks, or auto-closing issues from a PR.
 
 ## Working with PRs via gh
 
-- `gh pr create` — open a PR (`--base`, `--head`, `--title`, `--body`, `--draft`, `--reviewer`).
+- `gh pr create`: open a PR (`--base`, `--head`, `--title`, `--body`, `--draft`, `--reviewer`).
 - `gh pr list`, `gh pr view`, `gh pr diff`, `gh pr checkout <n>`, `gh pr checks`, `gh pr status`.
 - `gh pr review` (`--approve`, `--request-changes`, `--comment`), `gh pr ready` (un-draft),
   `gh pr merge`, `gh pr comment`, `gh pr edit`, `gh pr close`/`reopen`.
@@ -48,7 +48,7 @@ Auto-merge merges automatically once all required reviews and status checks pass
 
 A PR targeting the default branch can close an issue on merge when its description or a commit
 message contains a closing keyword and issue reference:
-`close`, `closes`, `closed`, `fix`, `fixes`, `fixed`, `resolve`, `resolves`, `resolved` — e.g.
+`close`, `closes`, `closed`, `fix`, `fixes`, `fixed`, `resolve`, `resolves`, `resolved`: e.g.
 `Fixes #123`. Reference any issue/PR inline with `#<number>`.
 
 ## Operational cautions

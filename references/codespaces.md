@@ -16,11 +16,11 @@ can live in subdirectories of `.devcontainer/`, one level deep).
 ## Key properties
 
 - **`image`** or **`build`** (with `build.dockerfile`) — the base image or build instructions.
-- **`features`** — self-contained units that add tools/runtimes to the container.
-- **`customizations`** — editor setup (e.g. VS Code extensions and settings).
-- **`forwardPorts`** — ports to forward from the container.
-- **`postCreateCommand`** — command(s) run after the container is created.
-- **`remoteUser`** — the user for editor tools and their subprocesses; `containerUser` controls
+- **`features`**: self-contained units that add tools/runtimes to the container.
+- **`customizations`**: editor setup (e.g. VS Code extensions and settings).
+- **`forwardPorts`**: ports to forward from the container.
+- **`postCreateCommand`**: command(s) run after the container is created.
+- **`remoteUser`**: the user for editor tools and their subprocesses; `containerUser` controls
   the container-wide user.
 
 ```json

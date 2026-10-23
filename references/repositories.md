@@ -10,8 +10,8 @@ rules on branches (required reviews, status checks, linear history) via protecti
 
 The `gh repo` command manages repositories from the terminal:
 
-- `gh repo create [<name>]` — make a new repo (prompts for visibility: public/private/internal).
-- `gh repo clone <owner>/<repo>` — clone (wraps `git clone` and configures the remote).
+- `gh repo create [<name>]`: make a new repo (prompts for visibility: public/private/internal).
+- `gh repo clone <owner>/<repo>`: clone (wraps `git clone` and configures the remote).
 - `gh repo fork`, `gh repo view`, `gh repo list`, `gh repo edit`, `gh repo set-default`, `gh repo sync`.
 
 ```
@@ -25,10 +25,10 @@ GitHub-hosted layer on top.
 
 A protection rule guards branches matching a name pattern. The available settings (exact names):
 
-- **Require pull request reviews before merging** — set the number of required approving reviews;
+- **Require pull request reviews before merging**: set the number of required approving reviews;
   *Dismiss stale pull request approvals when commits are pushed*; require review from Code Owners;
   *Require approval of the most recent reviewable push*.
-- **Require status checks before merging** — *Strict* adds *Require branches to be up to date before
+- **Require status checks before merging**: *Strict* adds *Require branches to be up to date before
   merging*; *Loose* does not.
 - **Require conversation resolution before merging**, **Require signed commits**,
   **Require linear history**, **Require merge queue**, **Require deployments to succeed before merging**.

@@ -17,9 +17,9 @@ GitHub Pages hosts static files (HTML, CSS, JavaScript) from a repository. Site 
 
 Choose one under repository **Settings > Pages**:
 
-- **Deploy from a branch** — pick a branch and a folder, either **`/ (root)`** or **`/docs`**. Pushes
+- **Deploy from a branch**: pick a branch and a folder, either **`/ (root)`** or **`/docs`**. Pushes
   to that source publish the site; Jekyll processes it by default unless disabled with `.nojekyll`.
-- **GitHub Actions** — a custom workflow builds and deploys (typically checkout → build →
+- **GitHub Actions**: a custom workflow builds and deploys (typically checkout → build →
   `actions/upload-pages-artifact` → `actions/deploy-pages`). Use this for non-Jekyll builds (or when
   the repo uses symbolic links).
 

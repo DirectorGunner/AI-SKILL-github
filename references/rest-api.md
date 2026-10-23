@@ -28,7 +28,7 @@ curl -H "Authorization: Bearer $TOKEN" \
 List endpoints page with `per_page` (default **30**, max **100**) and `page`; some endpoints use
 `before`/`after` (cursor) or `since`. Responses carry a `Link` header with URLs tagged
 `rel="next"`, `rel="prev"`, `rel="first"`, `rel="last"`. **Follow the `Link` header** rather than
-building page URLs yourself — parameters differ per endpoint.
+building page URLs yourself: parameters differ per endpoint.
 
 ```
 # follow rel="next" from the Link header until it is absent

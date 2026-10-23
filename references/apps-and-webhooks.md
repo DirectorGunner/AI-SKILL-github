@@ -18,11 +18,11 @@ expire by default.
 
 A GitHub App authenticates three ways:
 
-- **As the app** — a JSON Web Token (JWT) signed with the app's **private key** (for app-level
+- **As the app**: a JSON Web Token (JWT) signed with the app's **private key** (for app-level
   endpoints and to mint installation tokens).
-- **As an installation** — an **installation access token** (obtained via the app JWT), scoped to that
+- **As an installation**: an **installation access token** (obtained via the app JWT), scoped to that
   installation's permissions and selected repositories. These tokens are short-lived.
-- **On behalf of a user** — a **user access token**, so actions are attributed to the user and respect
+- **On behalf of a user**: a **user access token**, so actions are attributed to the user and respect
   their permissions.
 
 ```
@@ -36,14 +36,14 @@ When a subscribed event fires, GitHub sends an HTTP **POST** to the payload URL.
 webhooks can deliver JSON directly or a form-encoded `payload` field, according to configuration. Configure webhooks on a repository, organization, or GitHub App. Each
 delivery carries headers:
 
-- `X-GitHub-Event` — the event name (e.g. `push`, `pull_request`, `issues`).
-- `X-GitHub-Delivery` — a unique GUID per delivery.
-- `X-Hub-Signature-256` — the payload signature.
+- `X-GitHub-Event`: the event name (e.g. `push`, `pull_request`, `issues`).
+- `X-GitHub-Delivery`: a unique GUID per delivery.
+- `X-Hub-Signature-256`: the payload signature.
 
 ## Validating deliveries
 
 Set a webhook **secret**. GitHub signs the raw request body and sends
-`X-Hub-Signature-256: sha256=<hex>` — an HMAC hex digest computed with **SHA-256** using your secret
+`X-Hub-Signature-256: sha256=<hex>`: an HMAC hex digest computed with **SHA-256** using your secret
 (the legacy `X-Hub-Signature` used SHA-1). Validate by computing your own HMAC-SHA256 over the raw
 body and comparing with a **constant-time** comparison (e.g. `secure_compare`) — never a plain `==`,
 which is vulnerable to timing attacks. Keep the `sha256=` prefix when comparing.

@@ -10,10 +10,10 @@ scanning (CodeQL), or secret scanning on a repository.
 
 Create tokens under **Settings > Developer settings > Personal access tokens**. Two kinds:
 
-- **Fine-grained personal access tokens** (recommended) — per-resource fine-grained permissions,
+- **Fine-grained personal access tokens** (recommended): per-resource fine-grained permissions,
   access limited to specific repositories, configurable expiration and possible org approval.
   Organization policy can require a maximum lifetime; do not assume expiration is universally mandatory.
-- **Personal access tokens (classic)** — broad **scopes** such as `repo`, `workflow`, `read:org`,
+- **Personal access tokens (classic)**: broad **scopes** such as `repo`, `workflow`, `read:org`,
   `gist`.
 
 Use a token as the password for HTTPS Git or as a `Bearer` token for the API (see [rest-api](rest-api.md)).

@@ -10,7 +10,7 @@ gating steps with `if:`, or wiring outputs between jobs.
 
 - `push`, `pull_request` (default activity types `opened`, `synchronize`, `reopened`; also `closed`,
   `ready_for_review`; does not run when the PR has a merge conflict).
-- `pull_request_target` — uses the base repository's default-branch context. Token permissions
+- `pull_request_target`: uses the base repository's default-branch context. Token permissions
   and event policies control access; privileged runs must not execute untrusted fork code.
 - `workflow_dispatch` (manual, with `inputs`), `workflow_call` (reusable), `workflow_run`
   (`completed`, `requested`, `in_progress`).

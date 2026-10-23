@@ -13,7 +13,7 @@ mutations, or paginating large connections (pull requests, issues, etc.).
 - **Auth:** `Authorization: bearer <TOKEN>`.
 - **`query`** reads data; **`mutation`** writes it
   (`mutation { name(input: { ... }) { ...payload } }`). You specify exactly the fields to return, down
-  to scalars — the response mirrors the query shape.
+  to scalars: the response mirrors the query shape.
 
 ```
 curl -H "Authorization: bearer $TOKEN" -X POST \

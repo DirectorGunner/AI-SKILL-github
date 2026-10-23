@@ -19,13 +19,13 @@ echo "$TOKEN" | gh auth login --with-token
 
 ## Core command groups
 
-- `gh repo` — create, clone, fork, view, list, edit, set-default, sync, rename, delete, …
-- `gh pr` — create, list, view, diff, checkout, checks, review, ready, merge, comment, close, reopen,
+- `gh repo`: create, clone, fork, view, list, edit, set-default, sync, rename, delete, …
+- `gh pr`: create, list, view, diff, checkout, checks, review, ready, merge, comment, close, reopen,
   edit, update-branch, …
-- `gh issue` — create, list, view, status, comment, close, reopen, edit, develop, transfer, pin, …
-- `gh run` — list, view, watch, rerun, cancel, download, delete.
-- `gh workflow` — list, view, run, enable, disable.
-- `gh release` — create, list, view, download, upload, edit, delete, delete-asset.
+- `gh issue`: create, list, view, status, comment, close, reopen, edit, develop, transfer, pin, …
+- `gh run`: list, view, watch, rerun, cancel, download, delete.
+- `gh workflow`: list, view, run, enable, disable.
+- `gh release`: create, list, view, download, upload, edit, delete, delete-asset.
 - `gh secret`, `gh variable`, `gh cache`, `gh label`, `gh gist`, `gh browse`, `gh search`,
   `gh codespace`, `gh extension`, `gh config`, `gh alias`.
 
