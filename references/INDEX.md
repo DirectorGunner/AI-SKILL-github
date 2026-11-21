@@ -5,6 +5,7 @@ Choose the GitHub platform task. Core git mechanics belong to the git skill.
 | Topic | Open when | Read |
 | --- | --- | --- |
 | Repositories and Branch Protection | Open when creating or cloning GitHub repositories or configuring visibility, branch protection, and rulesets. | [Repositories and Branch Protection](repositories.md) |
+| Upstream Contributions | Open before planning, editing, testing, or preparing a PR for a repository the user does not own or maintain. | [Upstream Contribution Policy](upstream-contributions.md) |
 | Pull Requests | Open when opening, reviewing, or merging pull requests, selecting merge methods, or configuring CODEOWNERS and required reviews. | [Pull Requests](pull-requests.md) |
 | Issues and Projects | Open when managing issues, labels, milestones, templates, forms, or Projects fields and views. | [Issues and Projects](issues-and-projects.md) |
 | Actions: Workflow Syntax | Open when writing workflow YAML triggers, jobs, steps, runner selections, matrices, or permission declarations. | [Actions: Workflow Syntax](actions-workflow-syntax.md) |

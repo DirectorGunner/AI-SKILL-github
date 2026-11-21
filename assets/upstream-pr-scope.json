@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "upstream": "octocat/example",
+    "remote": "origin",
+    "base_ref": "origin/main",
+    "base_sha": "0000000000000000000000000000000000000000"
+  },
+  "intent": "Add the requested behavior through the narrowest current integration seam without changing unrelated upstream behavior.",
+  "exclusions": [
+    "Do not perform opportunistic cleanup, dependency updates, workflow changes, or unrelated refactors."
+  ],
+  "invariants": [
+    "Normal behavior and public APIs remain unchanged unless an approved path or protected match explicitly permits the change."
+  ],
+  "required_checks": [
+    "Build the affected target.",
+    "Run focused tests and the broader relevant suite.",
+    "Verify normal-behavior parity on the exact proposed commit."
+  ],
+  "owner_reserved_actions": [
+    "git add",
+    "git commit",
+    "git push",
+    "pull request creation",
+    "releases and publication",
+    "external messages"
+  ],
+  "paths": {
+    "allowed_modified": [
+      "src/feature.py"
+    ],
+    "allowed_added": [
+      "src/diagnostics/**",
+      "tests/test_feature.py"
+    ],
+    "allowed_deleted": [],
+    "allowed_renamed": [],
+    "allowed_binary": [],
+    "protected": [
+      {
+        "path": "src/core/**",
+        "reason": "Existing core behavior remains upstream-owned unless the approved scope explicitly requires a change."
+      }
+    ],
+    "protected_matches": [
+      {
+        "path": "src/api.py",
+        "regex": "(?m)^def public_entrypoint\\([^\\n]*\\):$",
+        "reason": "The established public entry point must remain byte-for-byte equivalent."
+      }
+    ]
+  },
+  "text_policy": {
+    "existing_line_endings": "preserve",
+    "existing_bom": "preserve",
+    "new_line_endings": "lf",
+    "reject_whitespace_only": true
+  },
+  "review_thresholds": {
+    "mechanical_substitution_count": 5,
+    "existing_files_changed": 8,
+    "existing_lines_changed": 500
+  },
+  "waivers": []
+}

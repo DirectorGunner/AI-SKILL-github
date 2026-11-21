@@ -7,6 +7,11 @@
       "summary": "Open when creating or cloning GitHub repositories or configuring visibility, branch protection, and rulesets.",
       "keywords": ["gh repo", "branch protection", "rulesets", "required reviews", "status checks", "linear history", "default branch", "clone"]},
     {
+      "topic": "Upstream Contributions",
+      "file": "references/upstream-contributions.md",
+      "summary": "Open when planning, editing, testing, or preparing a PR for a repository the user does not own or maintain.",
+      "keywords": ["upstream contribution", "external repository", "minimal diff", "scope manifest", "protected surface", "maintainer-owned", "unnecessary churn", "validate upstream PR"]},
+    {
       "topic": "Pull Requests",
       "file": "references/pull-requests.md",
       "summary": "Open when opening, reviewing, or merging pull requests, selecting merge methods, or configuring CODEOWNERS and required reviews.",

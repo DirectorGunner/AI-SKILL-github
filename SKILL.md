@@ -1,9 +1,9 @@
 ---
 name: github
-description: "Use for GitHub repositories, branches and protection rules; pull requests, reviews, merge policies and CODEOWNERS; issues, labels, milestones, templates and Projects; GitHub Actions workflows, events, jobs, runners, actions, permissions, tokens, matrices, contexts, caching, artifacts and reusable workflows; gh CLI issue, PR, workflow, run, release and API commands; and commit-email privacy or GH007. Also use for .github files and workflow errors without an explicit GitHub mention. Route core Git mechanics to the git skill."
+description: "Use for GitHub repositories; planning, editing, testing or preparing upstream contributions to repositories the user does not own or maintain; pull requests, reviews, merge policies and CODEOWNERS; branches and protection rules; issues, labels, milestones, templates and Projects; GitHub Actions workflows, events, jobs, runners, permissions, tokens, matrices, contexts, caching, artifacts and reusable workflows; gh CLI issue, PR, workflow, run, release and API commands; commit-email privacy or GH007; and .github files or workflow errors. Route core Git mechanics to the git skill."
 license: Apache-2.0
 metadata:
-  last-updated: "2026-10-22"
+  last-updated: "2026-11-16"
 ---
 
 # Context Router
@@ -11,6 +11,7 @@ metadata:
 | Topic | Open when | Read |
 | --- | --- | --- |
 | Repositories and Branch Protection | Open when creating or cloning GitHub repositories or configuring visibility, branch protection, and rulesets. | [Repositories and Branch Protection](references/repositories.md) |
+| Upstream Contributions | Open before planning, editing, testing, or preparing a PR for a repository the user does not own or maintain. | [Upstream Contribution Policy](references/upstream-contributions.md) |
 | Pull Requests | Open when opening, reviewing, or merging pull requests, selecting merge methods, or configuring CODEOWNERS and required reviews. | [Pull Requests](references/pull-requests.md) |
 | Issues and Projects | Open when managing issues, labels, milestones, templates, forms, or Projects fields and views. | [Issues and Projects](references/issues-and-projects.md) |
 | Actions: Workflow Syntax | Open when writing workflow YAML triggers, jobs, steps, runner selections, matrices, or permission declarations. | [Actions: Workflow Syntax](references/actions-workflow-syntax.md) |

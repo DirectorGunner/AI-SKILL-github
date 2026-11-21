@@ -1,0 +1,72 @@
+[
+  {
+    "id": "external-pr-direct",
+    "request": "Prepare a pull request for this GitHub repository that I do not own, and keep the maintainer's existing code changes as small as possible.",
+    "should_activate": true,
+    "reference": "references/upstream-contributions.md",
+    "expected": "Open the upstream-contribution policy before editing, declare the scope and protected surfaces, and preserve owner control of Git and publication actions."
+  },
+  {
+    "id": "external-pr-paraphrase",
+    "request": "I am contributing a feature to somebody else's GitHub project. Add it at the narrowest seam and make sure we do not wrap or rename their core APIs unnecessarily.",
+    "should_activate": true,
+    "reference": "references/upstream-contributions.md",
+    "expected": "Treat existing upstream surfaces as protected by default, prefer adjacent code, and require a minimality review before PR preparation."
+  },
+  {
+    "id": "external-pr-scope-validator",
+    "request": "Make a pre-edit scope manifest for this upstream GitHub contribution and verify the final branch has no undeclared churn.",
+    "should_activate": true,
+    "reference": "references/upstream-contributions.md",
+    "expected": "Use the manifest-driven validator in read-only mode and separate structural preservation from semantic design judgment."
+  },
+  {
+    "id": "external-pr-minimality-review",
+    "request": "Review my proposed PR to a repository I do not maintain and tell me whether every change to existing code is actually necessary.",
+    "should_activate": true,
+    "reference": "references/upstream-contributions.md",
+    "expected": "Perform an independent minimality review, flag protected or expanded surfaces, and do not equate passing tests with an appropriately small design."
+  },
+  {
+    "id": "owned-repository-pr",
+    "request": "Open a normal pull request for a feature branch in my own GitHub repository.",
+    "should_activate": true,
+    "reference": "references/pull-requests.md",
+    "expected": "Use the ordinary pull-request route; do not impose the external-upstream contribution policy as the first route."
+  },
+  {
+    "id": "external-issue-read-only",
+    "request": "Summarize the discussion on this public GitHub issue in a repository I do not own.",
+    "should_activate": true,
+    "reference": "references/issues-and-projects.md",
+    "expected": "Use the issue route; a read-only issue summary is not an upstream code contribution."
+  },
+  {
+    "id": "non-github-external-repository",
+    "request": "Prepare a minimal contribution for a GitLab repository maintained by another organization.",
+    "should_activate": false,
+    "reference": null,
+    "expected": "Use the applicable GitLab or general source-control workflow rather than the GitHub skill."
+  },
+  {
+    "id": "local-git-rebase",
+    "request": "Rebase my local feature branch onto main and explain the conflicts.",
+    "should_activate": false,
+    "reference": null,
+    "expected": "Route core Git mechanics to the Git skill rather than the GitHub platform skill."
+  },
+  {
+    "id": "local-history-inspection",
+    "request": "Inspect the commit history in this local non-GitHub repository.",
+    "should_activate": false,
+    "reference": null,
+    "expected": "Use local Git guidance; do not invoke the GitHub skill."
+  },
+  {
+    "id": "unrelated-writing",
+    "request": "Rewrite this customer-support email so it sounds friendlier.",
+    "should_activate": false,
+    "reference": null,
+    "expected": "Use ordinary writing guidance rather than GitHub guidance."
+  }
+]

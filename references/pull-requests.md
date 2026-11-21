@@ -6,6 +6,8 @@ CODEOWNERS, draft PRs, and linking issues.
 **When this applies:** opening or reviewing a pull request, choosing how to merge, gating merges with
 required reviews/checks, or auto-closing issues from a PR.
 
+Before planning, editing, testing, or preparing a PR for a repository the user does not own or maintain, read the [upstream contribution policy](upstream-contributions.md). It defines the pre-edit scope, protected maintainer surfaces, minimality review, and owner-controlled publication boundary.
+
 ## Working with PRs via gh
 
 - `gh pr create`: open a PR (`--base`, `--head`, `--title`, `--body`, `--draft`, `--reviewer`).
