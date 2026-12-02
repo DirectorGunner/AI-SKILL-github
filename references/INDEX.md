@@ -21,4 +21,3 @@ Choose the GitHub platform task. Core git mechanics belong to the git skill.
 | Codespaces | Open when configuring Codespaces through devcontainer.json or using prebuilds. | [Codespaces](codespaces.md) |
 | Organizations and Administration | Open when assigning organization or repository roles, managing teams and collaborators, or reading audit logs. | [Organizations and Administration](organizations-and-admin.md) |
 | Commit Email Privacy | Open when protecting commit-email privacy, selecting a GitHub noreply address, or diagnosing GH007 push blocks. | [Commit Email Privacy](commit-email-privacy.md) |
-| Reference Language Selection | Open when you need a language version of this skill's references other than English. | [Reference Language Selection](languages.md) |

@@ -85,11 +85,6 @@
       "topic": "Commit Email Privacy",
       "file": "references/commit-email-privacy.md",
       "summary": "Open when protecting commit-email privacy, selecting a GitHub noreply address, or diagnosing GH007 push blocks.",
-      "keywords": ["noreply", "user.email", "GH007", "email privacy", "keep my email private", "block command line pushes", "commit author", "users.noreply.github.com"]},
-    {
-      "topic": "Reference Language Selection",
-      "file": "references/languages.md",
-      "summary": "Open when you need a language version of this skill's references other than English.",
-      "keywords": ["reference language", "translated references", "language selection"]}
+      "keywords": ["noreply", "user.email", "GH007", "email privacy", "keep my email private", "block command line pushes", "commit author", "users.noreply.github.com"]}
   ]
 }
